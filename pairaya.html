@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume | นางสาวไปรยา เต็งตระกูล</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Font: Prompt -->
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue: #2878d0;
+      --blue-dark: #1556a4;
+      --blue-light: #eaf4ff;
+      --text: #243447;
+      --muted: #6b7b8d;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Prompt", sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, #edf6ff 0%, #f8fbff 55%, #e7f2ff 100%);
+      min-height: 100vh;
+    }
+
+    .navbar {
+      background: rgba(255,255,255,.95);
+      box-shadow: 0 5px 24px rgba(28, 91, 158, .08);
+      backdrop-filter: blur(10px);
+    }
+    .navbar-brand {
+      color: var(--blue-dark);
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+    .navbar .nav-link {
+      color: #536579;
+      font-size: .92rem;
+      margin: 0 .2rem;
+      transition: .2s;
+    }
+    .navbar .nav-link:hover,
+    .navbar .nav-link.active {
+      color: var(--blue);
+    }
+
+    .resume-wrap { padding: 42px 0 60px; }
+    .profile-sidebar, .content-card {
+      background: #fff;
+      border: 1px solid rgba(40,120,208,.09);
+      border-radius: 22px;
+      box-shadow: 0 12px 35px rgba(31, 91, 148, .08);
+    }
+    .profile-sidebar {
+      position: sticky;
+      top: 95px;
+      overflow: hidden;
+    }
+    .profile-cover {
+      height: 112px;
+      background: linear-gradient(120deg, #1d67b7, #65b5f3);
+    }
+    .profile-photo {
+      width: 128px;
+      height: 128px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid #fff;
+      margin-top: -66px;
+      background: #eaf4ff;
+    }
+    .avatar-placeholder {
+      display: grid;
+      place-items: center;
+      color: #2878d0;
+      font-size: 3.3rem;
+    }
+    .side-label {
+      color: var(--blue-dark);
+      font-weight: 600;
+      font-size: .9rem;
+      margin-bottom: 10px;
+    }
+    .contact-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: #5d6e80;
+      font-size: .86rem;
+      margin-bottom: 12px;
+      overflow-wrap: anywhere;
+    }
+    .contact-item i { color: var(--blue); font-size: 1rem; }
+    .skill-pill {
+      display: inline-block;
+      background: var(--blue-light);
+      color: #2168b4;
+      border-radius: 50px;
+      padding: 6px 11px;
+      font-size: .78rem;
+      margin: 3px 2px 3px 0;
+    }
+
+    .content-card { padding: 28px; margin-bottom: 22px; }
+    .section-title {
+      color: var(--blue-dark);
+      font-size: 1.22rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .section-title i {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--blue-light);
+      color: var(--blue);
+    }
+    .hero-card {
+      background: linear-gradient(120deg, #1762b4, #398fdd 60%, #73bdf1);
+      color: white;
+      border: 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      border: 35px solid rgba(255,255,255,.09);
+      border-radius: 50%;
+      right: -75px;
+      top: -90px;
+    }
+    .hero-card .eyebrow { color: #d9edff; font-size: .9rem; }
+    .hero-card h1 { font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.55rem); }
+    .hero-card p { color: #edf7ff; max-width: 650px; line-height: 1.9; }
+    .btn-light-blue {
+      background: white;
+      color: var(--blue-dark);
+      border-radius: 50px;
+      font-weight: 500;
+      padding: 9px 20px;
+    }
+    .btn-light-blue:hover { background: #eaf4ff; color: var(--blue-dark); }
+    .timeline-item {
+      border-left: 2px solid #cfe5fb;
+      padding: 0 0 20px 20px;
+      margin-left: 7px;
+      position: relative;
+    }
+    .timeline-item::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      background: var(--blue);
+      border: 3px solid #dceeff;
+      border-radius: 50%;
+      position: absolute;
+      left: -7px;
+      top: 4px;
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item h3 { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
+    .timeline-item .meta { color: var(--blue); font-size: .83rem; margin-bottom: 7px; }
+    .timeline-item p, .body-copy { color: var(--muted); font-size: .9rem; line-height: 1.85; margin-bottom: 0; }
+    .project-box {
+      height: 100%;
+      padding: 18px;
+      border: 1px solid #e5f0fb;
+      border-radius: 16px;
+      background: #fbfdff;
+    }
+    .project-box i { font-size: 1.5rem; color: var(--blue); }
+    .project-box h3 { font-size: 1rem; font-weight: 600; margin: 10px 0 7px; }
+    .project-box p { font-size: .85rem; color: var(--muted); line-height: 1.75; margin: 0; }
+    .progress { height: 8px; background: #eaf2fa; border-radius: 20px; }
+    .progress-bar { background: linear-gradient(90deg, #2878d0, #72bdf2); border-radius: 20px; }
+    footer { color: #8292a3; font-size: .8rem; }
+
+    @media (max-width: 991.98px) {
+      .profile-sidebar { position: static; }
+      .resume-wrap { padding-top: 25px; }
+    }
+    @media (max-width: 575.98px) {
+      .content-card { padding: 21px; border-radius: 18px; }
+      .profile-sidebar { border-radius: 18px; }
+      .hero-card h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#home"><i class="bi bi-person-badge-fill me-2"></i>MY RESUME</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" href="#home">หน้าแรก</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">เกี่ยวกับฉัน</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education">การศึกษา</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">ทักษะ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">ผลงาน</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">ติดต่อ</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container resume-wrap" id="home">
+    <div class="row g-4">
+      <!-- Left sidebar: personal information -->
+      <aside class="col-lg-4 col-xl-3">
+        <div class="profile-sidebar">
+          <div class="profile-cover"></div>
+          <div class="px-4 pb-4">
+            <!-- เปลี่ยน URL รูปภาพเป็นรูปของตนเอง -->
+            <img class="profile-photo" src="https://placehold.co/300x300/eaf4ff/2878d0?text=YOUR+PHOTO" alt="รูปโปรไฟล์">
+            <h2 class="h4 fw-semibold mt-3 mb-1">นางสาวไปรยา เต็งตระกูล</h2>
+            <p class="text-primary small mb-3">นักศึกษาคณะบริหารธุรกิจ</p>
+            <p class="body-copy mb-4">มุ่งมั่นเรียนรู้สิ่งใหม่ มีความรับผิดชอบ และพร้อมพัฒนาทักษะเพื่อนำความรู้ไปใช้ในการทำงานจริง</p>
+
+            <hr class="border-light-subtle">
+            <div class="side-label"><i class="bi bi-person-lines-fill me-2"></i>ข้อมูลส่วนตัว</div>
+            <div class="contact-item"><i class="bi bi-calendar3"></i><span>วันเกิด: 1 พฤษภาคม 2550</span></div>
+            <div class="contact-item"><i class="bi bi-geo-alt"></i><span>ที่อยู่: จังหวัด / ประเทศ</span></div>
+            <div class="contact-item"><i class="bi bi-telephone"></i><span>โทร: 080-254-5097</span></div>
+            <div class="contact-item"><i class="bi bi-envelope"></i><span>อีเมล: pairaya.te@rmuti.ac.th</span></div>
+            <div class="contact-item"><i class="bi bi-globe"></i><span>เว็บไซต์ / Portfolio: yourwebsite.com</span></div>
+
+            <hr class="border-light-subtle">
+            <div class="side-label"><i class="bi bi-translate me-2"></i>ภาษา</div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between small mb-1"><span>ภาษาไทย</span><span>ดีมาก</span></div>
+              <div class="progress"><div class="progress-bar" style="width: 95%"></div></div>
+            </div>
+            <div>
+              <div class="d-flex justify-content-between small mb-1"><span>ภาษาอังกฤษ</span><span>พื้นฐาน</span></div>
+              <div class="progress"><div class="progress-bar" style="width: 55%"></div></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right content -->
+      <section class="col-lg-8 col-xl-9">
+        <div class="content-card hero-card" id="about">
+          <div class="position-relative" style="z-index:1">
+            <div class="eyebrow mb-2">HELLO, WELCOME TO MY PROFILE</div>
+            <h1 class="mb-2">สวัสดีค่ะ ชื่อ <span class="text-white">นางสาวไปรยา เต็งตระกูล</span></h1>
+            <p>นักศึกษาคณะบริหารธุรกิจ สาขาระบบสารสนเทศและนวัตกรรมธุรกิจดิจิทัล สนใจด้านเทคโนโลยีดิจิทัล การออกแบบเว็บไซต์ และการสร้างสรรค์ผลงานใหม่ ๆ พร้อมเรียนรู้และพัฒนาตนเองอยู่เสมอ</p>
+            <a class="btn btn-light-blue btn-sm me-2" href="#contact"><i class="bi bi-send me-1"></i> ติดต่อฉัน</a>
+            <a class="btn btn-outline-light btn-sm rounded-pill px-3" href="#projects">ดูผลงาน</a>
+          </div>
+        </div>
+
+        <div class="content-card" id="education">
+          <h2 class="section-title"><i class="bi bi-mortarboard"></i>ประวัติการศึกษา</h2>
+          <div class="timeline-item">
+            <h3>ระดับปริญญาตรี — ชื่อมหาวิทยาลัย</h3>
+            <div class="meta">ปี พ.ศ. 25XX – ปัจจุบัน</div>
+            <p>คณะ................................ สาขา................................ เกรดเฉลี่ยสะสม (GPA): X.XX</p>
+          </div>
+          <div class="timeline-item">
+            <h3>ระดับมัธยมศึกษาตอนปลาย — ชื่อโรงเรียน</h3>
+            <div class="meta">ปี พ.ศ. 25XX – 25XX</div>
+            <p>แผนการเรียน................................ เกรดเฉลี่ย: X.XX</p>
+          </div>
+        </div>
+
+        <div class="content-card" id="skills">
+          <h2 class="section-title"><i class="bi bi-lightbulb"></i>ทักษะและความสามารถ</h2>
+          <p class="body-copy mb-3">ทักษะที่มีและกำลังพัฒนา สามารถแก้ไขรายการให้ตรงกับความสามารถของตนเองได้</p>
+          <div>
+            <span class="skill-pill">HTML5</span>
+            <span class="skill-pill">CSS3</span>
+            <span class="skill-pill">Bootstrap 5</span>
+            <span class="skill-pill">JavaScript</span>
+            <span class="skill-pill">Microsoft Office</span>
+            <span class="skill-pill">การทำงานเป็นทีม</span>
+            <span class="skill-pill">การสื่อสาร</span>
+            <span class="skill-pill">การแก้ปัญหา</span>
+          </div>
+        </div>
+
+        <div class="content-card" id="projects">
+          <h2 class="section-title"><i class="bi bi-folder2-open"></i>ผลงานและกิจกรรม</h2>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="project-box">
+                <i class="bi bi-code-slash"></i>
+                <h3>ผลงานเว็บไซต์</h3>
+                <p>ออกแบบและพัฒนาเว็บไซต์ด้วย HTML, CSS และ Bootstrap เพื่อฝึกทักษะการสร้างหน้าเว็บที่รองรับทุกขนาดหน้าจอ</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="project-box">
+                <i class="bi bi-people"></i>
+                <h3>กิจกรรม / การทำงานเป็นทีม</h3>
+                <p>เข้าร่วมกิจกรรมหรือโครงการของมหาวิทยาลัย ฝึกการวางแผน การสื่อสาร และการทำงานร่วมกับผู้อื่น</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="project-box">
+                <i class="bi bi-award"></i>
+                <h3>เกียรติบัตรและใบรับรอง</h3>
+                <p>ระบุชื่อหลักสูตร การอบรม หรือใบรับรองที่เคยได้รับ พร้อมปีที่ได้รับ</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="project-box">
+                <i class="bi bi-stars"></i>
+                <h3>ความสนใจ</h3>
+                <p>เทคโนโลยีใหม่ ๆ การออกแบบ UX/UI การพัฒนาเว็บไซต์ และนวัตกรรมทางธุรกิจดิจิทัล</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card mb-4" id="contact">
+          <h2 class="section-title"><i class="bi bi-chat-dots"></i>ช่องทางการติดต่อ</h2>
+          <p class="body-copy mb-3">สามารถติดต่อหรือพูดคุยเพิ่มเติมได้ผ่านช่องทางด้านล่าง</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-primary rounded-pill px-3" href="mailto:pairaya.te@rmuti.ac.th"><i class="bi bi-envelope me-2"></i>Email</a>
+            <a class="btn btn-outline-primary rounded-pill px-3" href="https://www.facebook.com/" target="_blank" rel="noopener"><i class="bi bi-facebook me-2"></i>Facebook</a>
+            <a class="btn btn-outline-primary rounded-pill px-3" href="https://www.instagram.com/" target="_blank" rel="noopener"><i class="bi bi-instagram me-2"></i>Instagram</a>
+          </div>
+        </div>
+        <footer class="text-center py-2">© 2026 My Resume. Designed with Bootstrap 5.</footer>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
